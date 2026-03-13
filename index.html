@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Rifki Maulana – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Mono:ital,wght@0,400;1,300&family=Lora:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #f0f6fb;
+    --bg2: #e4f0f8;
+    --surface: #ffffff;
+    --border: #c2d9ec;
+    --border2: #a8c9e0;
+    --text: #0d2233;
+    --muted: #5a7f99;
+    --accent1: #1a6fa8;
+    --accent2: #2596d4;
+    --accent3: #0a3d5c;
+    --accent4: #7ec8e3;
+    --white: #ffffff;
+    --font-head: 'Syne', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-body: 'Lora', serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -60px; left: -40px;
+    width: 120vw; height: 340px;
+    background: radial-gradient(ellipse at 50% 100%, rgba(37,150,212,.13) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  .wrap { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; padding: 0 28px; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    padding: 16px 0;
+    background: rgba(240,246,251,.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; }
+  .nav-logo { font-family: var(--font-head); font-size: .95rem; font-weight: 800; color: var(--accent1); text-decoration: none; }
+  .nav-logo span { color: var(--accent4); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .09em; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover { color: var(--accent1); }
+
+  /* HERO */
+  .hero { padding: 90px 0 80px; position: relative; }
+  .hero::before {
+    content: ''; position: absolute; top: 20px; right: -60px;
+    width: 340px; height: 340px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(37,150,212,.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .18em; color: var(--accent2); text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .hero-tag::before { content: ''; display: inline-block; width: 30px; height: 2px; background: var(--accent2); border-radius: 2px; }
+  h1 { font-family: var(--font-head); font-size: clamp(2.6rem, 8vw, 5.2rem); font-weight: 800; line-height: 1.0; letter-spacing: -.025em; color: var(--accent3); margin-bottom: 10px; }
+  h1 .last { color: var(--accent1); }
+  .hero-sub { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .12em; color: var(--accent4); margin-bottom: 28px; text-transform: uppercase; }
+  .hero-desc { max-width: 500px; color: var(--muted); font-size: 1rem; line-height: 1.85; margin-bottom: 40px; }
+  .hero-desc strong { color: var(--accent1); font-style: italic; font-weight: normal; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; padding: 12px 26px; text-decoration: none; transition: all .25s; display: inline-flex; align-items: center; gap: 8px; border-radius: 2px; }
+  .btn-primary { background: var(--accent1); color: var(--white); border: 2px solid var(--accent1); }
+  .btn-primary:hover { background: var(--accent3); border-color: var(--accent3); }
+  .btn-outline { border: 2px solid var(--border2); color: var(--accent1); background: transparent; }
+  .btn-outline:hover { border-color: var(--accent1); background: rgba(26,111,168,.06); }
+  .hero-badges { display: flex; gap: 10px; margin-top: 40px; flex-wrap: wrap; }
+  .badge { font-family: var(--font-mono); font-size: .65rem; letter-spacing: .1em; padding: 6px 14px; background: var(--white); border: 1px solid var(--border); color: var(--muted); border-radius: 100px; display: flex; align-items: center; gap: 6px; }
+  .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent4); }
+
+  /* SECTIONS */
+  .section { padding: 72px 0; border-top: 1px solid var(--border); }
+  .section-label { font-family: var(--font-mono); font-size: .67rem; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; margin-bottom: 44px; display: flex; align-items: center; gap: 12px; }
+  .section-label .num { color: var(--accent2); font-size: .65rem; }
+
+  /* ABOUT */
+  .about-card { background: var(--white); border: 1px solid var(--border); padding: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; border-radius: 4px; box-shadow: 0 2px 20px rgba(26,111,168,.06); }
+  @media(max-width:560px){ .about-card { grid-template-columns: 1fr; } }
+  .about-text p { color: var(--muted); margin-bottom: 14px; font-size: .95rem; }
+  .about-text p em { color: var(--accent1); font-style: italic; }
+  .about-info { list-style: none; }
+  .about-info li { padding: 10px 0; border-bottom: 1px solid var(--bg2); font-family: var(--font-mono); font-size: .72rem; display: flex; gap: 10px; color: var(--muted); }
+  .about-info li .k { color: var(--accent1); min-width: 80px; font-style: italic; }
+
+  /* EXPERIENCE */
+  .exp-item { background: var(--white); border: 1px solid var(--border); border-radius: 4px; margin-bottom: 16px; padding: 28px 32px; display: grid; grid-template-columns: 120px 1fr; gap: 24px; transition: box-shadow .25s, border-color .25s; box-shadow: 0 1px 8px rgba(26,111,168,.04); }
+  .exp-item:hover { border-color: var(--accent2); box-shadow: 0 4px 24px rgba(26,111,168,.1); }
+  @media(max-width:520px){ .exp-item { grid-template-columns: 1fr; gap: 12px; padding: 22px 20px; } }
+  .exp-period { font-family: var(--font-mono); font-size: .67rem; color: var(--muted); letter-spacing: .07em; padding-top: 4px; }
+  .exp-role { font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; color: var(--accent3); margin-bottom: 3px; }
+  .exp-company { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .1em; margin-bottom: 12px; }
+  .exp-desc { font-size: .88rem; color: var(--muted); line-height: 1.75; }
+  .exp-tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-family: var(--font-mono); font-size: .61rem; letter-spacing: .07em; padding: 4px 10px; border-radius: 2px; background: var(--bg2); color: var(--muted); border: 1px solid var(--border); }
+  .tag-blue { background: rgba(26,111,168,.09); border-color: rgba(26,111,168,.25); color: var(--accent1); }
+  .tag-teal { background: rgba(126,200,227,.15); border-color: rgba(126,200,227,.4); color: #1a7a96; }
+  .tag-navy { background: rgba(10,61,92,.08); border-color: rgba(10,61,92,.2); color: var(--accent3); }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+  @media(max-width:480px){ .skills-grid { grid-template-columns: 1fr 1fr; } }
+  .skill-card { background: var(--white); border: 1px solid var(--border); padding: 22px 18px; border-radius: 4px; transition: all .25s; box-shadow: 0 1px 6px rgba(26,111,168,.04); }
+  .skill-card:hover { border-color: var(--accent2); transform: translateY(-4px); box-shadow: 0 8px 24px rgba(26,111,168,.1); }
+  .skill-icon { font-size: 1.5rem; margin-bottom: 10px; }
+  .skill-name { font-family: var(--font-head); font-size: .85rem; font-weight: 700; color: var(--accent3); margin-bottom: 4px; }
+  .skill-sub { font-size: .78rem; color: var(--muted); }
+
+  /* WHY HIRE */
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media(max-width:520px){ .why-grid { grid-template-columns: 1fr; } }
+  .why-card { background: var(--white); border: 1px solid var(--border); padding: 24px; border-radius: 4px; border-left: 3px solid var(--accent2); }
+  .why-card h4 { font-family: var(--font-head); font-size: .9rem; font-weight: 700; color: var(--accent1); margin-bottom: 8px; }
+  .why-card p { font-size: .85rem; color: var(--muted); line-height: 1.65; }
+
+  /* CONTACT */
+  .contact-section { background: linear-gradient(135deg, var(--accent3) 0%, var(--accent1) 60%, var(--accent2) 100%); padding: 72px 0; position: relative; overflow: hidden; }
+  .contact-section::before { content: ''; position: absolute; top: -80px; right: -80px; width: 300px; height: 300px; border-radius: 50%; background: rgba(255,255,255,.05); pointer-events: none; }
+  .contact-section::after { content: ''; position: absolute; bottom: -100px; left: -60px; width: 260px; height: 260px; border-radius: 50%; background: rgba(255,255,255,.04); pointer-events: none; }
+  .contact-inner { position: relative; z-index: 1; }
+  .contact-inner .section-label { color: rgba(255,255,255,.5); }
+  .contact-inner .section-label .num { color: var(--accent4); }
+  .contact-inner h2 { font-family: var(--font-head); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; color: var(--white); margin-bottom: 14px; letter-spacing: -.02em; }
+  .contact-inner > .wrap > p { color: rgba(255,255,255,.65); max-width: 440px; margin-bottom: 36px; font-size: .95rem; }
+  .contact-cards { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+  .contact-card { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); padding: 16px 22px; border-radius: 4px; backdrop-filter: blur(8px); display: flex; align-items: center; gap: 12px; text-decoration: none; transition: background .2s; min-width: 180px; }
+  .contact-card:hover { background: rgba(255,255,255,.18); }
+  .cc-icon { font-size: 1.2rem; }
+  .cc-label { font-family: var(--font-mono); font-size: .65rem; letter-spacing: .1em; color: rgba(255,255,255,.55); text-transform: uppercase; margin-bottom: 2px; }
+  .cc-val { font-family: var(--font-mono); font-size: .72rem; color: var(--white); }
+  .hire-btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: .78rem; letter-spacing: .12em; padding: 14px 32px; background: var(--white); color: var(--accent1); text-decoration: none; border-radius: 2px; font-weight: bold; transition: opacity .2s; }
+  .hire-btn:hover { opacity: .9; }
+
+  /* FOOTER */
+  footer { background: var(--accent3); padding: 22px 0; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  footer p { font-family: var(--font-mono); font-size: .63rem; letter-spacing: .1em; color: rgba(255,255,255,.4); }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .55s ease, transform .55s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="nav-logo">Rifki<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">tentang</a></li>
+      <li><a href="#experience">pengalaman</a></li>
+      <li><a href="#skills">keahlian</a></li>
+      <li><a href="#contact">kontak</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-tag reveal">Bojonegoro, Jawa Timur</p>
+    <h1 class="reveal">Rifki<br><span class="last">Maulana.</span></h1>
+    <p class="hero-sub reveal">Retail · Barista · Community Moderator</p>
+    <p class="hero-desc reveal">
+      Terbiasa kerja di lingkungan yang cepat dan dinamis. 
+      Dari melayani pelanggan langsung di toko dan coffee shop, 
+      sampai menjaga komunitas NFT tetap kondusif — saya selalu 
+      <strong>hadir, adaptif, dan bisa diandalkan.</strong>
+    </p>
+    <div class="hero-btns reveal">
+      <a href="#contact" class="btn btn-primary">Hubungi Saya →</a>
+      <a href="#experience" class="btn btn-outline">Lihat Pengalaman</a>
+    </div>
+    <div class="hero-badges reveal">
+      <span class="badge">Open to Work</span>
+      <span class="badge">Full-time / Part-time</span>
+      <span class="badge">On-site / Remote</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <p class="section-label reveal"><span class="num">01</span> Tentang Saya</p>
+    <div class="about-card reveal">
+      <div class="about-text">
+        <p>Nama saya Rifki Maulana, dari <em>Desa Sembung, Kecamatan Kapas, Kabupaten Bojonegoro.</em></p>
+        <p>Saya punya pengalaman di tiga industri berbeda — retail, food & beverage, dan komunitas digital Web3. Masing-masing ngajarin saya hal yang berbeda: ketelitian, kecepatan, dan kemampuan membaca situasi.</p>
+        <p>Sekarang aktif mencari peluang kerja baru dan siap membawa energi serta pengalaman ke tempat yang tepat.</p>
+      </div>
+      <ul class="about-info">
+        <li><span class="k">nama</span> Rifki Maulana</li>
+        <li><span class="k">lokasi</span> Bojonegoro, Jatim</li>
+        <li><span class="k">email</span> rifki8445@gmail.com</li>
+        <li><span class="k">github</span> @lanaxych</li>
+        <li><span class="k">status</span> Aktif mencari kerja</li>
+        <li><span class="k">tipe kerja</span> Full-time / Part-time</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="wrap">
+    <p class="section-label reveal"><span class="num">02</span> Pengalaman Kerja</p>
+
+    <div class="exp-item reveal">
+      <div class="exp-period">2022 – 2024</div>
+      <div>
+        <p class="exp-role">NFT Community Moderator</p>
+        <p class="exp-company" style="color:var(--accent2)">⬡ Gravity Network</p>
+        <p class="exp-desc">Moderasi komunitas NFT di jaringan Gravity — menjaga ketertiban diskusi, menangani laporan spam dan scam, serta membantu onboarding member baru. Bekerja dengan komunitas aktif lintas timezone yang butuh respons cepat dan konsisten setiap hari.</p>
+        <div class="exp-tags">
+          <span class="tag tag-teal">Community Management</span>
+          <span class="tag tag-teal">Discord</span>
+          <span class="tag tag-teal">Web3 / NFT</span>
+          <span class="tag tag-teal">Conflict Resolution</span>
+          <span class="tag tag-teal">Moderation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-period">2021 – 2022</div>
+      <div>
+        <p class="exp-role">Barista</p>
+        <p class="exp-company" style="color:var(--accent1)">☕ Coffee Shop</p>
+        <p class="exp-desc">Menyeduh espresso dan manual brew, melayani pelanggan langsung di counter, serta menjaga kebersihan area bar. Belajar product knowledge secara mendalam dan mengembangkan kemampuan komunikasi hangat dengan pelanggan di jam-jam sibuk.</p>
+        <div class="exp-tags">
+          <span class="tag tag-blue">Customer Service</span>
+          <span class="tag tag-blue">F&B Operations</span>
+          <span class="tag tag-blue">POS System</span>
+          <span class="tag tag-blue">Teamwork</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-period">2019 – 2021</div>
+      <div>
+        <p class="exp-role">Retail Staff</p>
+        <p class="exp-company" style="color:var(--accent3)">🏪 Toko Retail</p>
+        <p class="exp-desc">Melayani pelanggan, kasir, dan display produk di toko retail. Bertanggung jawab atas ketersediaan stok, kebersihan area penjualan, dan memberikan rekomendasi produk kepada pelanggan.</p>
+        <div class="exp-tags">
+          <span class="tag tag-navy">Retail Sales</span>
+          <span class="tag tag-navy">Cashiering</span>
+          <span class="tag tag-navy">Inventory</span>
+          <span class="tag tag-navy">Visual Merchandising</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <p class="section-label reveal"><span class="num">03</span> Keahlian</p>
+    <div class="skills-grid" style="margin-bottom:48px">
+      <div class="skill-card reveal"><div class="skill-icon">💬</div><p class="skill-name">Komunikasi</p><p class="skill-sub">Verbal, tulisan, dan digital</p></div>
+      <div class="skill-card reveal"><div class="skill-icon">🛡️</div><p class="skill-name">Moderasi</p><p class="skill-sub">Discord, komunitas kripto & NFT</p></div>
+      <div class="skill-card reveal"><div class="skill-icon">☕</div><p class="skill-name">Barista</p><p class="skill-sub">Espresso, manual brew, bar ops</p></div>
+      <div class="skill-card reveal"><div class="skill-icon">🧾</div><p class="skill-name">Kasir & POS</p><p class="skill-sub">Retail & F&B, transaksi harian</p></div>
+      <div class="skill-card reveal"><div class="skill-icon">🌐</div><p class="skill-name">Web3 Basics</p><p class="skill-sub">NFT, wallet, blockchain dasar</p></div>
+      <div class="skill-card reveal"><div class="skill-icon">⚡</div><p class="skill-name">Adaptasi Cepat</p><p class="skill-sub">Nyaman di lingkungan baru</p></div>
+    </div>
+
+    <p class="section-label reveal" style="margin-bottom:24px"><span class="num">→</span> Kenapa Saya?</p>
+    <div class="why-grid">
+      <div class="why-card reveal"><h4>🤝 People Person</h4><p>Bertahun-tahun berhadapan langsung dengan pelanggan dari berbagai latar belakang. Tahu cara bikin orang merasa didengar dan dilayani dengan baik.</p></div>
+      <div class="why-card reveal"><h4>⚙️ Calm Under Pressure</h4><p>Rush hour barista, antrian panjang kasir, moderasi komunitas yang panas — saya terbiasa tetap tenang dan fokus saat situasi memanas.</p></div>
+      <div class="why-card reveal"><h4>📚 Terus Belajar</h4><p>Dari retail ke kopi ke Web3 — tidak takut masuk industri baru. Justru di situ saya tumbuh paling cepat.</p></div>
+      <div class="why-card reveal"><h4>✅ Bisa Diandalkan</h4><p>Tepat waktu, jujur, dan konsisten. Kalau sudah berkomitmen pada sesuatu, diselesaikan sampai tuntas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="wrap">
+    <div class="contact-inner">
+      <p class="section-label reveal"><span class="num">04</span> Kontak</p>
+      <h2 class="reveal">Mari ngobrol.</h2>
+      <p class="reveal">Sedang aktif mencari peluang kerja baru — full-time, part-time, atau freelance. Kalau ada posisi yang cocok, langsung aja hubungi saya!</p>
+      <div class="contact-cards reveal">
+        <a href="mailto:rifki8445@gmail.com" class="contact-card">
+          <span class="cc-icon">✉️</span>
+          <div><p class="cc-label">Email</p><p class="cc-val">rifki8445@gmail.com</p></div>
+        </a>
+        <a href="https://github.com/lanaxych" target="_blank" class="contact-card">
+          <span class="cc-icon">🐙</span>
+          <div><p class="cc-label">GitHub</p><p class="cc-val">@lanaxych</p></div>
+        </a>
+        <div class="contact-card" style="cursor:default">
+          <span class="cc-icon">📍</span>
+          <div><p class="cc-label">Lokasi</p><p class="cc-val">Bojonegoro, Jatim</p></div>
+        </div>
+      </div>
+      <a href="mailto:rifki8445@gmail.com" class="hire-btn reveal">📩 Hire Me Sekarang</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2025 Rifki Maulana · Bojonegoro, Jawa Timur</p>
+    <p>github.com/lanaxych</p>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 70);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
